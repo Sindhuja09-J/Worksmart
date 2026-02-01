@@ -1,0 +1,45 @@
+{% extends 'auth_base.html' %}
+{% block auth_content %}
+<div class="flex flex-col gap-4">
+  <div class="text-center">
+    <div class="lg:hidden flex justify-center mb-4">
+      {% load static %}
+      <img src="{% static 'logo.png' %}" alt="WorkSmart" class="h-12 w-auto drop-shadow-md">
+    </div>
+    <h2 class="text-2xl font-semibold mt-4">Welcome back</h2>
+    <p class="text-sm text-slate-500">Sign in to access your workspace</p>
+  </div>
+
+  <form method="post" class="space-y-4">
+    {% csrf_token %}
+    <div class="relative">
+      <input name="email" type="email" placeholder=" " required
+        class="peer w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 bg-white/80" />
+      <label
+        class="absolute left-4 top-3 text-slate-500 pointer-events-none transition-all peer-placeholder-shown:top-3 peer-focus:-top-3 peer-focus:text-sm peer-focus:text-teal-600">Email</label>
+    </div>
+
+    <div class="relative">
+      <input name="password" type="password" placeholder=" "
+        class="peer w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 bg-white/80" />
+      <label
+        class="absolute left-4 top-3 text-slate-500 pointer-events-none transition-all peer-placeholder-shown:top-3 peer-focus:-top-3 peer-focus:text-sm peer-focus:text-teal-600">Password</label>
+    </div>
+
+    <div class="flex items-center justify-between">
+      <label class="flex items-center gap-2 text-sm text-slate-600">
+        <input type="checkbox" name="remember" class="w-4 h-4" /> Remember me
+      </label>
+      <a href="{% url 'core:forgot_password' %}" class="text-sm text-slate-500">Forgot password?</a>
+    </div>
+
+    <div class="flex items-center justify-between">
+      <button type="submit"
+        class="px-6 py-3 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-100">Sign
+        In</button>
+      <a href="{% url 'core:unified_signup' %}"
+        class="text-sm text-slate-500 hover:text-indigo-600 transition-all">Create account</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

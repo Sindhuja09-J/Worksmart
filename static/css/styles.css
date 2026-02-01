@@ -1,0 +1,151 @@
+/* Custom styles for WorkSmart UI - complements Tailwind utilities */
+
+/* Glassmorphism card accent */
+.glass-card {
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(8px) saturate(120%);
+  border: 1px solid rgba(255,255,255,0.6);
+}
+
+/* Smooth transitions */
+.smooth { transition: all 300ms cubic-bezier(.2,.9,.2,1); }
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeUp { animation: fadeInUp 420ms ease both; }
+
+/* Progress indicator uses width transition */
+[data-progress] { width: 0%; transition: width 900ms cubic-bezier(.2,.9,.2,1); }
+
+/* Sidebar collapsed state */
+#sidebar.collapsed { width: 72px; }
+
+/* Focus overlay animations */
+#focusOverlay.show { display: flex; animation: fadeInUp 240ms ease both; }
+
+/* Small helpers for text */
+.muted { color: #667085; }
+
+/* Animated counter (visual only; numbers controlled by JS) */
+.count { font-variant-numeric: tabular-nums; }
+
+/* Subtle hover for CTA buttons */
+.cta-hover:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(15,23,42,0.06); }
+
+/* Placeholder illustration style */
+.illustration-placeholder { background: linear-gradient(135deg,#eef2ff,#e6fffa); border-radius: 12px; }
+
+/* Animated background gradient for auth pages */
+@keyframes bgGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.auth-bg {
+  background: linear-gradient(120deg, #f0f9ff 0%, #eef2ff 25%, #e6fffa 60%, #fff7ed 100%);
+  background-size: 300% 300%;
+  animation: bgGradient 12s ease infinite;
+}
+
+/* Floating soft blobs for depth */
+.blob {
+  position: absolute;
+  filter: blur(28px);
+  opacity: 0.35;
+  transform: translate3d(0,0,0);
+  animation: float 8s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) translateX(0) scale(1); }
+  50% { transform: translateY(-12px) translateX(8px) scale(1.03); }
+  100% { transform: translateY(0) translateX(0) scale(1); }
+}
+
+.blob.blue { background: radial-gradient(circle at 30% 30%, rgba(96,165,250,0.9), rgba(96,165,250,0.2)); width: 260px; height: 260px; border-radius: 50%; left: -60px; top: -40px; }
+.blob.teal { background: radial-gradient(circle at 70% 70%, rgba(52,211,153,0.9), rgba(52,211,153,0.15)); width: 220px; height: 220px; border-radius: 50%; right: -40px; bottom: -60px; animation-duration: 10s; }
+
+/* Auth card entrance */
+.auth-enter { transform: translateY(12px) scale(0.995); opacity: 0; animation: authIn 700ms cubic-bezier(.2,.9,.2,1) forwards; }
+@keyframes authIn { to { transform: translateY(0) scale(1); opacity: 1; } }
+
+/* Accent SVG stroke animation helper */
+#accentPath { stroke-dasharray: 100; stroke-dashoffset: 100; }
+
+/* Splash screen styles and animations */
+.splash-hide { opacity: 0 !important; transform: translateY(-10px) scale(.995); transition: opacity 600ms ease, transform 600ms ease; }
+
+#splash { background: linear-gradient(135deg, rgba(240,249,255,0.9), rgba(238,242,255,0.6)); }
+#splashLogo {
+  /* Logo entrance: fade+scale+pulse */
+  animation: logoIn 900ms cubic-bezier(.2,.9,.2,1) both, logoPulse 2000ms ease-in-out 1200ms infinite alternate;
+}
+
+@keyframes logoIn {
+  from { opacity: 0; transform: scale(.6) rotate(-6deg); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes logoPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+
+/* Loader dots */
+.dot { width: 10px; height: 10px; border-radius: 9999px; display: inline-block; opacity: 0.95; animation: dotBounce 900ms ease-in-out infinite; }
+.dot:nth-child(2) { animation-delay: 120ms; }
+.dot:nth-child(3) { animation-delay: 240ms; }
+@keyframes dotBounce { 0% { transform: translateY(0); opacity: .6 } 50% { transform: translateY(-8px); opacity: 1 } 100% { transform: translateY(0); opacity: .6 } }
+
+/* Hide splash after animation completes using `.splash-hide` added by JS */
+
+/* Splash overlay and stronger logo animations to create an obvious, logo-first experience */
+#splash { 
+  background: rgba(255,255,255,0.96); 
+  backdrop-filter: blur(6px) saturate(110%);
+  pointer-events: auto;
+  /* ensure splash fully covers and obscures underlying UI until removed */
+}
+
+.splash-hide { opacity: 0 !important; transform: translateY(-12px) scale(.995); transition: opacity 600ms ease, transform 600ms ease; pointer-events: none !important; }
+
+/* Stronger, more obvious logo animation (pop + wobble + pulse) */
+#splashLogo {
+  animation: logoPop 1100ms cubic-bezier(.2,.9,.2,1) both, logoWobble 1600ms ease-in-out 700ms 1, logoPulse 2000ms ease-in-out 1600ms infinite alternate;
+}
+
+@keyframes logoPop {
+  0% { opacity: 0; transform: scale(.5) rotate(-6deg); filter: blur(2px); }
+  60% { opacity: 1; transform: scale(1.18) rotate(3deg); filter: blur(0); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes logoWobble {
+  0% { transform: scale(1) rotate(0deg); }
+  30% { transform: scale(1.06) rotate(-3deg); }
+  60% { transform: scale(0.98) rotate(2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* Theme variables: set these to your logo's exact palette. Update these hex values to match `static/logo.png`.
+   If you'd like, I can extract and set these automatically (requires stopping the dev server briefly).
+*/
+:root {
+  --ws-primary-1: #e9e8e4; /* extracted from logo */
+  --ws-primary-2: #c9ccdb; /* extracted from logo */
+  --ws-accent: #e8e7e3;    /* extracted from logo */
+}
+
+/* Use theme variables across auth UI */
+.auth-bg { background: linear-gradient(120deg, var(--ws-primary-1)22, #fff 60%); }
+.dot.bg-sky-400 { background-color: var(--ws-primary-1) !important; }
+.dot.bg-teal-400 { background-color: var(--ws-primary-2) !important; }
+.dot.bg-indigo-400 { background-color: var(--ws-accent) !important; }
+
+
+

@@ -1,0 +1,146 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0" />
+    <title>WorkSmart — Get Started</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Ensure no scrolling on main container */
+        .no-scroll {
+            overflow: hidden;
+            height: 100vh;
+        }
+    </style>
+</head>
+
+<body class="h-screen w-screen overflow-hidden flex bg-white">
+
+    <!-- Left Split: Brand Info (Gradient matching main site accents) -->
+    <div
+        class="hidden lg:flex flex-col justify-between w-[45%] bg-gradient-to-br from-indigo-600 via-indigo-500 to-teal-500 text-white p-10 relative overflow-hidden">
+        <!-- Background Abstract Decor -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none opacity-20">
+            <div class="absolute -top-20 -left-20 w-80 h-80 bg-white rounded-full blur-3xl mix-blend-overlay"></div>
+            <div class="absolute bottom-10 right-10 w-60 h-60 bg-teal-300 rounded-full blur-3xl mix-blend-overlay">
+            </div>
+        </div>
+
+        <!-- Brand Content -->
+        <div class="relative z-10 flex flex-col h-full justify-between">
+            <!-- Logo Area -->
+            <div class="flex items-center gap-3">
+                <img src="{% static 'logo.png' %}" alt="WorkSmart" class="h-9 w-auto brightness-0 invert">
+                <span class="text-2xl font-bold tracking-tight text-white">WorkSmart</span>
+            </div>
+
+            <!-- Hero Text -->
+            <div class="my-auto">
+                <h1 class="text-4xl xl:text-5xl font-extrabold leading-tight mb-6 tracking-tight">
+                    Your productivity<br>command center
+                </h1>
+                <p class="text-lg text-indigo-100 max-w-sm leading-relaxed">
+                    Collaborate with your team, track progress, and achieve more with WorkSmart's powerful productivity
+                    tools.
+                </p>
+            </div>
+
+            <!-- Footer/Stats -->
+            <div>
+            </div>
+            <div class="text-xs text-indigo-200/60 font-medium">
+                &copy; 2026 WorkSmart Inc.
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Right Split: Auth Selection -->
+    <div class="flex-1 bg-slate-50 relative flex flex-col justify-center items-center p-6 lg:p-12 overflow-hidden">
+        <!-- Decorative background blobs for right side (subtle) -->
+        <div
+            class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 bg-indigo-100/50 rounded-full blur-3xl pointer-events-none">
+        </div>
+        <div
+            class="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-64 h-64 bg-teal-100/50 rounded-full blur-3xl pointer-events-none">
+        </div>
+
+        <div
+            class="w-full max-w-md relative z-10 bg-white/50 backdrop-blur-sm p-8 rounded-3xl shadow-sm border border-white/60">
+
+            <div class="mb-8 text-center lg:text-left">
+                <!-- Mobile Logo -->
+                <div class="lg:hidden flex justify-center mb-8">
+                    <img src="{% static 'logo.png' %}" alt="WorkSmart" class="h-14 w-auto drop-shadow-md">
+                </div>
+                <h2 class="text-3xl font-bold text-slate-800 mb-2">Get started</h2>
+                <p class="text-slate-500">Select your role to create an account</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Employee Card -->
+                <a href="{% url 'core:signup_employee' %}"
+                    class="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-indigo-500 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 cursor-pointer text-center relative overflow-hidden">
+                    <!-- Hover Gradient Line -->
+                    <div
+                        class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 to-blue-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                    </div>
+
+                    <div
+                        class="h-12 w-12 mx-auto rounded-xl bg-indigo-50 group-hover:bg-indigo-600 text-indigo-600 group-hover:text-white flex items-center justify-center mb-3 transition-colors duration-300">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900">Employee</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 leading-snug">
+                        Track tasks & boost productivity
+                    </p>
+                </a>
+
+                <!-- Manager Card -->
+                <a href="{% url 'core:signup_manager' %}"
+                    class="group p-5 rounded-2xl bg-white border border-slate-200 hover:border-teal-500 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 cursor-pointer text-center relative overflow-hidden">
+                    <!-- Hover Gradient Line -->
+                    <div
+                        class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-500 to-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                    </div>
+
+                    <div
+                        class="h-12 w-12 mx-auto rounded-xl bg-teal-50 group-hover:bg-teal-600 text-teal-600 group-hover:text-white flex items-center justify-center mb-3 transition-colors duration-300">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900">Manager</h3>
+                    <p class="text-xs text-slate-500 mt-1.5 leading-snug">
+                        Lead teams & track performance
+                    </p>
+                </a>
+            </div>
+
+            <div class="mt-8 text-center border-t border-slate-100 pt-6">
+                <p class="text-sm text-slate-500">
+                    Already have an account? <a href="{% url 'core:login' %}"
+                        class="text-indigo-600 font-semibold hover:text-indigo-700 transition-colors">Sign in</a>
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

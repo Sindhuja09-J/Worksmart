@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="rounded-2xl p-8 bg-gradient-to-r from-indigo-50 to-teal-50 shadow-lg">
+    <div class="grid md:grid-cols-2 gap-6 items-center">
+      <div>
+        <h1 class="text-4xl font-extrabold text-slate-800 mb-3">WorkSmart — Real-Time Productivity & Budget</h1>
+        <p class="text-slate-600 mb-6">A calm, intelligent platform to track team productivity and budgets in real-time.</p>
+        <div class="flex gap-3">
+          <a href="/login/" class="px-5 py-3 rounded-lg bg-indigo-500 text-white hover:scale-105 transform transition">Get Started</a>
+          <a href="#features" class="px-5 py-3 rounded-lg bg-white/60 border border-slate-200 hover:bg-white transition">Learn More</a>
+        </div>
+      </div>
+      <div class="space-y-4">
+        <!-- Illustration placeholder: replace with an abstract productivity SVG illustration -->
+        <div class="h-48 bg-gradient-to-br from-sky-100 to-indigo-100 rounded-xl shadow-inner flex items-center justify-center text-slate-400">[Illustration]</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="mt-8 grid md:grid-cols-3 gap-4">
+    <div class="p-5 rounded-2xl bg-white/60 backdrop-blur border border-white/30 hover:scale-105 transform transition">
+      <h3 class="font-semibold">Real-time Updates</h3>
+      <p class="text-sm text-slate-500">Live dashboards using WebSocket hooks for instant updates.</p>
+    </div>
+    <div class="p-5 rounded-2xl bg-white/60 backdrop-blur border border-white/30 hover:scale-105 transform transition">
+      <h3 class="font-semibold">Focus Mode</h3>
+      <p class="text-sm text-slate-500">Distraction-free timer with smooth animations to boost flow.</p>
+    </div>
+    <div class="p-5 rounded-2xl bg-white/60 backdrop-blur border border-white/30 hover:scale-105 transform transition">
+      <h3 class="font-semibold">Budget Intelligence</h3>
+      <p class="text-sm text-slate-500">Animated progress indicators and alerts when budgets approach limits.</p>
+    </div>
+  </section>
+
+{% endblock %}

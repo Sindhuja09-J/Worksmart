@@ -1,0 +1,13 @@
+{% extends 'auth_base.html' %}
+{% block auth_content %}
+<div class="text-center">
+  <h2 class="text-2xl font-semibold">Reset link sent</h2>
+  <p class="text-sm text-slate-500">For this demo the reset link is shown below. In production this would be emailed to
+    you.</p>
+  <div class="mt-6">
+    <a href="{{ reset_link }}" class="text-indigo-600 underline">Open reset link</a>
+  </div>
+  <div class="mt-6 text-sm text-slate-400">Or <a href="{% url 'core:entry' %}" class="text-slate-600">return to
+      sign-in</a></div>
+</div>
+{% endblock %}

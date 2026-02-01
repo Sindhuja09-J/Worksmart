@@ -1,0 +1,117 @@
+﻿{% load static %}
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WorkSmart — The Productivity Engine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .glass-header {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+  </style>
+</head>
+
+<body class="bg-[#F8FAFC] text-slate-800 antialiased overflow-x-hidden">
+  <!-- Splash Screen / Logo-First Loader -->
+  <div id="splash" class="fixed inset-0 z-[10000] flex flex-col items-center justify-center pointer-events-auto">
+    <div id="splashLogo" class="flex flex-col items-center">
+      <img src="{% static 'logo.png' %}" alt="WorkSmart Logo" class="h-28 w-auto mb-8 drop-shadow-2xl" />
+      <div class="flex gap-3">
+        <div class="dot bg-sky-400"></div>
+        <div class="dot bg-teal-400"></div>
+        <div class="dot bg-indigo-400"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="min-h-screen flex flex-col">
+    <!-- Premium Global Top Bar -->
+    <header
+      class="glass-header h-20 flex items-center justify-between px-8 border-b border-slate-200/60 sticky top-0 z-[100]">
+      <div class="flex items-center gap-6">
+        <button id="sidebarToggle" class="p-2.5 rounded-xl hover:bg-slate-100 transition-all active:scale-95 group">
+          <svg class="w-6 h-6 text-slate-600 group-hover:text-indigo-600" fill="none" stroke="currentColor"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"></path>
+          </svg>
+        </button>
+        <div class="flex items-center gap-3">
+          <img src="{% static 'logo.png' %}" alt="WorkSmart Logo" class="h-10 w-auto" />
+          <span class="text-2xl font-black tracking-tight text-slate-900">WorkSmart</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <!-- Focus Mode Indicator/Toggle -->
+        <button id="focusToggle"
+          class="flex items-center gap-2 py-2 px-5 rounded-2xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-100 group">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+          </span>
+          Focus Mode
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Housing -->
+    <main class="flex-1">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <!-- Focus Mode Overlay (Full Screen Distraction Free) -->
+  <div id="focusOverlay"
+    class="hidden fixed inset-0 bg-white z-[999] opacity-0 transition-opacity duration-500 overflow-hidden">
+    <div
+      class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(99,102,241,0.05)_0%,rgba(255,255,255,0)_100%)] pointer-events-none">
+    </div>
+    <div class="relative h-full flex flex-col items-center justify-center px-6">
+      <div id="focusWelcome" class="flex flex-col items-center animate-fadeUp">
+        <div
+          class="h-24 w-24 bg-indigo-50 text-indigo-600 rounded-3xl flex items-center justify-center mb-10 shadow-xl shadow-indigo-100/50">
+          <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <h2 class="text-5xl font-black text-slate-900 mb-4 tracking-tight">Ready to Focus?</h2>
+        <p class="text-slate-500 text-lg mb-12 max-w-sm text-center font-medium">Clear your mind and prepare for a deep
+          work session. No distractions, just progress.</p>
+        <button id="focusBtn"
+          class="px-12 py-5 bg-indigo-600 text-white font-black rounded-3xl hover:bg-indigo-700 hover:scale-105 transition-all shadow-2xl shadow-indigo-200 uppercase tracking-widest text-sm relative z-[1001]">
+          Activate Focus Mode
+        </button>
+        <button id="cancelFocus" class="mt-8 text-slate-400 font-bold hover:text-slate-600 transition-colors">Not
+          now</button>
+      </div>
+
+      <div id="focusActive" class="hidden w-full max-w-4xl text-center space-y-12 animate-fadeUp">
+        <div id="focusContent">
+          <!-- Live Countdown / Clock View -->
+        </div>
+        <button id="exitFocus"
+          class="px-10 py-4 rounded-2xl border-2 border-slate-100 text-slate-400 font-black tracking-widest uppercase text-xs hover:bg-slate-50 hover:text-slate-600 transition-all">
+          Deactivate Focus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="{% static 'js/app.js' %}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+
+</html>

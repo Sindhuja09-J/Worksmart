@@ -1,0 +1,181 @@
+{% extends 'auth_base.html' %}
+{% block auth_content %}
+<!--
+  Animated Auth Flow
+  - Both Signup and Login forms in the same card
+  - Smooth horizontal slide transition between forms
+  - Floating labels using peer/placeholder trick
+  - Inline SVG with simple stroke animation acts as Lottie-like accent
+  - All interactions are frontend-only; forms POST to the same endpoints for future integration
+-->
+
+<div class="flex flex-col lg:flex-row gap-8 items-center">
+  <!-- Left: animated illustration / SVG -->
+  <div class="flex-1 hidden lg:flex items-center justify-center">
+    <!-- Simple SVG padlock/user combo with stroke animation to mimic Lottie-style micro-animation -->
+    <svg id="authAccent" width="260" height="260" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g1" x1="0" x2="1">
+          <stop offset="0" stop-color="#60A5FA" />
+          <stop offset="1" stop-color="#34D399" />
+        </linearGradient>
+      </defs>
+      <rect x="6" y="20" width="108" height="74" rx="10" stroke="url(#g1)" stroke-width="2"
+        fill="rgba(99,102,241,0.06)"></rect>
+      <!-- user circle -->
+      <circle cx="60" cy="48" r="12" stroke="url(#g1)" stroke-width="2" fill="white"></circle>
+      <!-- animated check / unlock line to indicate action -->
+      <path id="accentPath" d="M38 78c6-6 18-6 24 0" stroke="url(#g1)" stroke-width="2" stroke-linecap="round"
+        fill="none" stroke-dasharray="40" stroke-dashoffset="40"></path>
+    </svg>
+  </div>
+
+  <!-- Right: forms container -->
+  <div class="w-full lg:w-[520px] relative auth-enter">
+    <!-- Toggle buttons -->
+    <div class="flex items-center gap-2 mb-4 justify-center">
+      <button id="showSignup" class="px-4 py-2 rounded-full text-sm bg-white/80 border border-slate-200 shadow-sm">Sign
+        up</button>
+      <button id="showLogin" class="px-4 py-2 rounded-full text-sm bg-transparent text-slate-600 hover:bg-white/50">Sign
+        in</button>
+    </div>
+
+    <!-- Sliding panel: two panels side-by-side inside a wrapper with transform for animation -->
+    <div class="overflow-hidden rounded-2xl bg-white/80 border border-white/30 shadow-lg">
+      <div id="formsSlider" class="flex w-[200%] transition-transform duration-700 ease-[cubic-bezier(.2,.9,.2,1)]">
+        <!-- Signup (left) -->
+        <div class="w-1/2 p-8">
+          <h3 class="text-xl font-semibold mb-2">Create your account</h3>
+          <p class="text-sm text-slate-500 mb-4">Start a calm, focused workspace for you and your team.</p>
+
+          <form id="signupInline" method="post" action="/signup/" class="space-y-4">
+            {% csrf_token %}
+            <div class="relative">
+              <input name="email" type="email" placeholder=" " required
+                class="peer w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 bg-white" />
+              <label
+                class="absolute left-4 top-3 text-slate-500 pointer-events-none transition-all peer-placeholder-shown:top-3 peer-focus:-top-3 peer-focus:text-sm peer-focus:text-teal-600">Email</label>
+            </div>
+
+            <div class="relative">
+              <input name="username" type="text" placeholder=" " required
+                class="peer w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 bg-white" />
+              <label
+                class="absolute left-4 top-3 text-slate-500 pointer-events-none transition-all peer-placeholder-shown:top-3 peer-focus:-top-3 peer-focus:text-sm peer-focus:text-teal-600">Username</label>
+            </div>
+
+            <div class="relative">
+              <input name="workspace_name" type="text" placeholder=" " required
+                class="peer w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 bg-white" />
+              <label
+                class="absolute left-4 top-3 text-slate-500 pointer-events-none transition-all peer-placeholder-shown:top-3 peer-focus:-top-3 peer-focus:text-sm peer-focus:text-teal-600">Workspace
+                name</label>
+            </div>
+
+            <div>
+              <select name="role"
+                class="w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 bg-white">
+                <option value="employee">Employee</option>
+                <option value="manager">Manager</option>
+              </select>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <button type="submit"
+                class="px-5 py-3 bg-gradient-to-r from-indigo-500 to-teal-400 text-white rounded-lg transform transition hover:-translate-y-0.5">Create
+                Workspace</button>
+              <a id="toLoginLink" href="#" class="text-sm text-slate-500">Already registered? Sign in</a>
+            </div>
+          </form>
+        </div>
+
+        <!-- Login (right) -->
+        <div class="w-1/2 p-8">
+          <h3 class="text-xl font-semibold mb-2">Welcome back</h3>
+          <p class="text-sm text-slate-500 mb-4">Sign in to continue to your workspace.</p>
+
+          <form id="loginInline" method="post" action="/login/" class="space-y-4">
+            {% csrf_token %}
+            <div class="relative">
+              <input name="email" type="email" placeholder=" " required
+                class="peer w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 bg-white" />
+              <label
+                class="absolute left-4 top-3 text-slate-500 pointer-events-none transition-all peer-placeholder-shown:top-3 peer-focus:-top-3 peer-focus:text-sm peer-focus:text-teal-600">Email</label>
+            </div>
+
+            <div class="relative">
+              <input name="password" type="password" placeholder=" "
+                class="peer w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 bg-white" />
+              <label
+                class="absolute left-4 top-3 text-slate-500 pointer-events-none transition-all peer-placeholder-shown:top-3 peer-focus:-top-3 peer-focus:text-sm peer-focus:text-teal-600">Password</label>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <label class="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" name="remember"
+                  class="w-4 h-4" /> Remember me</label>
+              <a href="{% url 'core:forgot_password' %}" class="text-sm text-slate-500">Forgot password?</a>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <button type="submit"
+                class="px-5 py-3 bg-gradient-to-r from-sky-500 to-indigo-500 text-white rounded-lg transform transition hover:-translate-y-0.5">Sign
+                in</button>
+              <div class="text-sm text-slate-400">Role: <select name="role" class="ml-2 text-sm bg-transparent">
+                  <option>employee</option>
+                  <option>manager</option>
+                </select></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const slider = document.getElementById('formsSlider');
+      const btnSignup = document.getElementById('showSignup');
+      const btnLogin = document.getElementById('showLogin');
+      const toLoginLink = document.getElementById('toLoginLink');
+      const accent = document.getElementById('accentPath');
+
+      function drawAccent() {
+        if (!accent) return;
+        const len = 100;
+        accent.style.transition = 'none';
+        accent.style.strokeDasharray = len;
+        accent.style.strokeDashoffset = len;
+        requestAnimationFrame(() => {
+          accent.style.transition = 'stroke-dashoffset 900ms cubic-bezier(.2,.9,.2,1)';
+          accent.style.strokeDashoffset = 0;
+        });
+      }
+
+      function showForm(which) {
+        if (!slider) return;
+        if (which === 'signup') {
+          slider.style.transform = 'translateX(0%)';
+          btnSignup?.classList.add('bg-white/80');
+          btnLogin?.classList.remove('bg-white/80');
+          drawAccent();
+        } else {
+          slider.style.transform = 'translateX(-50%)';
+          btnLogin?.classList.add('bg-white/80');
+          btnSignup?.classList.remove('bg-white/80');
+        }
+      }
+
+      btnSignup?.addEventListener('click', (e) => { e.preventDefault(); showForm('signup'); });
+      btnLogin?.addEventListener('click', (e) => { e.preventDefault(); showForm('login'); });
+      toLoginLink?.addEventListener('click', (e) => { e.preventDefault(); showForm('login'); });
+
+      function initAuth() {
+        const isRegistered = '{% if request.session.registered_email %}login{% else %}signup{% endif %}';
+        showForm(isRegistered);
+      }
+
+      document.addEventListener('splashRemoved', initAuth);
+      if (!document.getElementById('splash')) initAuth();
+    })();
+  </script>
+  {% endblock %}
